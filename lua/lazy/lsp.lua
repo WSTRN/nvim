@@ -19,37 +19,32 @@ local mason_tools = {
 return {
 	{
 		"neovim/nvim-lspconfig",
-		dependencies = {
-			"hrsh7th/cmp-nvim-lsp",
-		},
-		config = function()
-			local capabilities =
-				require("cmp_nvim_lsp").default_capabilities(vim.lsp.protocol.make_client_capabilities())
-
-			local lspconfig = vim.lsp.config
-			for _, lsp in pairs(lspservers) do
-				vim.lsp.config(lsp, { capabilities = capabilities })
-			end
-			-- add vim global variable
-			vim.lsp.config("lua_ls", {
-				capabilities = capabilities,
-				settings = {
-					["Lua"] = {
-						runtime = {
-							version = "LuaJIT",
-						},
-						diagnostics = {
-							globals = { "vim" },
+		dependencies = { "saghen/blink.cmp" },
+		opts = {
+			servers = {
+				lua_ls = {
+					settings = {
+						["Lua"] = {
+							runtime = {
+								version = "LuaJIT",
+							},
+							diagnostics = {
+								globals = { "vim" },
+							},
 						},
 					},
 				},
-			})
-			-- fix clangd errors
-			local clang_capabilities = capabilities
-			clang_capabilities.offsetEncoding = { "utf-16" }
-			vim.lsp.config("clangd", {
-				capabilities = clang_capabilities,
-			})
+			},
+		},
+		config = function(_, opts)
+			local blink = require("blink.cmp")
+			local server_opts = opts.servers or {}
+			for _, server in pairs(lspservers) do
+				local config = vim.tbl_deep_extend("force", {}, server_opts[server] or {})
+				config.capabilities = blink.get_lsp_capabilities(config.capabilities)
+				vim.lsp.config(server, config)
+				vim.lsp.enable(server)
+			end
 		end,
 	},
 	{
