@@ -4,15 +4,18 @@ return {
 		version = "*",
 		dependencies = "nvim-lua/plenary.nvim",
 		config = function()
+			local opts = {
+				theme = "dropdown",
+				layout_config = {
+					height = function(_, _, max_lines)
+						return math.min(max_lines, 20)
+					end,
+				},
+			}
 			require("telescope").setup({
 				defaults = {
-					-- Default configuration for telescope goes here:
-					-- config_key = value,
 					mappings = {
 						i = {
-							-- map actions.which_key to <C-h> (default: <C-/>)
-							-- actions.which_key shows the mappings for your picker,
-							-- e.g. git_{create, delete, ...}_branch for the git_branches picker
 							["<C-h>"] = "select_horizontal",
 							["<C-v>"] = "select_vertical",
 						},
@@ -26,43 +29,12 @@ return {
 					},
 				},
 				pickers = {
-					--Default configuration for builtin pickers goes here:
-					--picker_name = {
-					--picker_config_key = value,
-					--...
-					--}
-					--Now the picker_config_key will be applied every time you call this
-					--builtin picker
-					live_grep = {
-						layout_strategy = "horizontal",
-						layout_config = {
-							prompt_position = "top",
-							preview_cutoff = 20,
-							width = 100,
-							preview_width = 60,
-							height = 30,
-						},
-					},
-					buffers = {
-						layout_strategy = "horizontal",
-						layout_config = {
-							prompt_position = "top",
-							preview_cutoff = 20,
-							width = 100,
-							preview_width = 60,
-							height = 30,
-						},
-					},
-					help_tags = {
-						layout_strategy = "horizontal",
-						layout_config = {
-							prompt_position = "top",
-							preview_cutoff = 20,
-							width = 100,
-							preview_width = 60,
-							height = 30,
-						},
-					},
+					live_grep = opts,
+					buffers = opts,
+					find_files = opts,
+					help_tags = opts,
+					keymaps = opts,
+					oldfiles = opts,
 				},
 				extensions = {
 					-- Your extension configuration goes here:
