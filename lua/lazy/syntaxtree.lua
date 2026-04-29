@@ -1,56 +1,38 @@
 return {
 	{
 		"nvim-treesitter/nvim-treesitter",
-		build = function()
-			require("nvim-treesitter.install").update({ with_sync = true })
-		end,
+		branch = "main",
+		lazy = false,
+		build = ":TSUpdate",
 		config = function()
-			require("nvim-treesitter.configs").setup({
-				ensure_installed = {
-					"lua",
-					"vim",
-					"c",
-					"cpp",
-					"go",
-					"python",
-					"vimdoc",
-					"rust",
-					"toml",
-					"json",
-					"yaml",
-				},
-				highlight = {
-					enable = true,
-					use_languagetree = true,
-				},
-				incremental_selection = {
-					enable = true,
-					keymaps = {
-						init_selection = "<CR>",
-						node_incremental = "<CR>",
-						node_decremental = "<BS>",
-					},
-				},
+			require("nvim-treesitter").install({
+				"lua",
+				"vim",
+				"c",
+				"cpp",
+				"go",
+				"python",
+				"vimdoc",
+				"rust",
+				"toml",
+				"json",
+				"yaml",
+				"markdown",
+				"markdown_inline",
 			})
-			vim.opt.foldmethod = "expr"
-			vim.opt.foldexpr = "nvim_treesitter#foldexpr()"
-			vim.wo.foldlevel = 99
-		end,
-	},
-	{
-		"nvim-treesitter/nvim-treesitter-context",
-		config = function()
-			require("treesitter-context").setup({
-				mode = "topline",
+
+			vim.api.nvim_create_autocmd("FileType", {
+				callback = function()
+					pcall(vim.treesitter.start)
+					vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+				end,
 			})
 		end,
 	},
 	{
 		"Bekaboo/dropbar.nvim",
 		-- optional, but required for fuzzy finder support
-		dependencies = {
-			"nvim-telescope/telescope-fzf-native.nvim",
-		},
+		dependencies = { "nvim-telescope/telescope-fzf-native.nvim" },
 		config = function()
 			local dbopts = require("dropbar.configs").opts
 			local utils = require("dropbar.utils")
@@ -88,7 +70,9 @@ return {
 						return
 					end
 					local mouse = vim.fn.getmousepos()
-					local clicked_menu = utils.menu.get({ win = mouse.winid })
+					local clicked_menu = utils.menu.get({
+						win = mouse.winid,
+					})
 					-- If clicked on a menu, invoke the corresponding click action,
 					-- else close all menus and set the cursor to the clicked window
 					if clicked_menu then
