@@ -21,11 +21,7 @@ else
 	local wk = require("which-key")
 	local function go_to_buffer_safely(index)
 		if vim.bo.filetype == "neo-tree" then
-			if vim.fn.winnr("$") == 1 then
-				vim.cmd("vsplit")
-			else
-				vim.cmd("wincmd l")
-			end
+			vim.cmd("wincmd l")
 		end
 		require("bufferline").go_to_buffer(index, true)
 	end
