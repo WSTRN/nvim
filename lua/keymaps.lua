@@ -19,6 +19,17 @@ if vim.g.vscode then
 	keymap("n", "<leader>0", "<cmd>lua require('vscode').action('workbench.action.lastEditorInGroup')<CR>")
 else
 	local wk = require("which-key")
+	local function go_to_buffer_safely(index)
+		if vim.bo.filetype == "neo-tree" then
+			if vim.fn.winnr("$") == 1 then
+				vim.cmd("vsplit")
+			else
+				vim.cmd("wincmd l")
+			end
+		end
+		require("bufferline").go_to_buffer(index, true)
+	end
+
 	wk.register({
 		["<leader>"] = {
 			name = "buffers&tabes",
@@ -29,61 +40,61 @@ else
 			["-"] = { "<cmd>BufferLineCyclePrev<cr>", "prev buffer" },
 			["1"] = {
 				function()
-					require("bufferline").go_to_buffer(1, true)
+					go_to_buffer_safely(1)
 				end,
 				"go buffer 1",
 			},
 			["2"] = {
 				function()
-					require("bufferline").go_to_buffer(2, true)
+					go_to_buffer_safely(2)
 				end,
 				"go buffer 2",
 			},
 			["3"] = {
 				function()
-					require("bufferline").go_to_buffer(3, true)
+					go_to_buffer_safely(3)
 				end,
 				"go buffer 3",
 			},
 			["4"] = {
 				function()
-					require("bufferline").go_to_buffer(4, true)
+					go_to_buffer_safely(4)
 				end,
 				"go buffer 4",
 			},
 			["5"] = {
 				function()
-					require("bufferline").go_to_buffer(5, true)
+					go_to_buffer_safely(5)
 				end,
 				"go buffer 5",
 			},
 			["6"] = {
 				function()
-					require("bufferline").go_to_buffer(6, true)
+					go_to_buffer_safely(6)
 				end,
 				"go buffer 6",
 			},
 			["7"] = {
 				function()
-					require("bufferline").go_to_buffer(7, true)
+					go_to_buffer_safely(7)
 				end,
 				"go buffer 7",
 			},
 			["8"] = {
 				function()
-					require("bufferline").go_to_buffer(8, true)
+					go_to_buffer_safely(8)
 				end,
 				"go buffer 8",
 			},
 			["9"] = {
 				function()
-					require("bufferline").go_to_buffer(9, true)
+					go_to_buffer_safely(9)
 				end,
 				"go buffer 9",
 			},
 			["0"] = {
 				function()
-					require("bufferline").go_to_buffer(-1, true)
+					go_to_buffer_safely(-1)
 				end,
 				"go last buffer",
 			},
